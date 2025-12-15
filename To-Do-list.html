@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>    <title>Document</title>
+</head>
+<body>
+
+    <div class="text-center mt-20 ">
+
+        <input type="text" id="todo-input" class="border-2 rounded-lg h-10 w-100
+        " placeholder="       Enter Your To-Do-Task">
+        <button id="add-btn" class=" text-xl font-bold bg-green-500 border-green-500 rounded px-5 py-1 hover:bg-orange-500 active:scale-90">Apply</button>
+
+    </div>
+
+    <div id="todo-list" class="mt-10 max-w-md mx-auto space-y-3"></div>
+
+    
+</body>
+    <script>
+
+      let tasks = [];
+
+      const input = document.getElementById("todo-input");
+      const addBtn = document.getElementById("add-btn");
+      const  todoList = document.getElementById("todo-list");
+
+      function renderTasks() {
+
+        todoList.innerHTML = "";
+
+        tasks.forEach((task,index) => {
+          const taskDiv = document.createElement("div");        
+          taskDiv.className = "flex justify-between items-center bg-white shadow-md rounded px-4 py-2";
+
+          const taskText = document.createElement("span");
+          taskText.textContent = task;
+          taskText.className = "text-lg"
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.textContent = "Delete";
+          deleteBtn.className = "bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600";
+
+          deleteBtn.addEventListener( "click",() => {
+            tasks.splice(index , 1);
+            renderTasks();
+          });
+
+          taskDiv.appendChild(taskText);
+          taskDiv.appendChild(deleteBtn);
+          todoList.appendChild(taskDiv);
+
+        });
+      }
+
+      addBtn.addEventListener("click", () => {
+        const task = input.value.trim();
+
+        if(task !==""){
+          tasks.push(task);
+          input.value = "";
+          renderTasks();
+        }
+      });
+
+      input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        addBtn.click();
+      }
+    });
+
+    </script>
+</html>
+
+
